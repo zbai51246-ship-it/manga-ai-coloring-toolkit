@@ -36,17 +36,17 @@ These are engineering settings, not proof of completed RTX 2070 inference tests.
 - ControlNet Lineart model card: CreativeML OpenRAIL-M.
 - IP-Adapter repository: Apache-2.0.
 
-Model weights are downloaded from their respective repositories on first use and are not bundled in the source package. The application code license does not replace model licenses. Read the full model cards and license terms before redistributing outputs, weights, or using the models commercially.
+Model weights are downloaded from their respective repositories on first use and are not bundled in the source package. The application code license does not replace model licenses. Read the full model cards and license terms before redistributing outputs or using the models commercially.
 
 The prototype does not bundle models whose license status could not be clearly confirmed.
 
 ## Source publication
 
-The v0.1.0 source archive is published at:
+The v0.1.0 application source is published as browsable files in:
 
-`apps/manga-ai-color-studio/manga-ai-color-studio-v0.1.0-source.zip`
+`apps/manga-ai-color-studio/`
 
-It includes the Chinese README, desktop GUI, engine adapter, image utilities, Windows install/GPU-check/launch scripts, requirements, tests, changelog, and MIT application-code license.
+This directory contains the Chinese guide, desktop GUI entry point, local inference engine, image utilities, Windows install/GPU-check/launch scripts, requirements, tests, changelog, and MIT application-code license. Model weights and local caches are excluded.
 
 ## Current validation status
 
