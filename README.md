@@ -1,92 +1,49 @@
 # Manga AI Coloring Toolkit
 
-A practical, platform-neutral resource collection for AI-assisted manga colorization.
+An open-source project focused on practical AI-assisted manga colorization and a local Windows colorization application.
 
-**中文简介：** 一个面向漫画创作者的 AI 辅助上色工作流、提示词模板、角色配色一致性指南与质量检查资源库。
+**中文简介：** 面向漫画创作者的 AI 上色工作流、提示词、角色配色规范，以及本地 AI 漫画上色软件。
 
-> **Project status:** Early documentation draft. Workflows and prompts are starting points, not claims of tested compatibility with every image model or service. Contributions and reproducible test notes are welcome.
+## Local desktop app: Manga AI Color Studio
 
-## What this project is for
+The project now includes the source bundle for **Manga AI Color Studio v0.1.0**, a Windows desktop prototype that runs an image-to-image diffusion model locally. The intended workflow is to import a black-and-white manga page, choose an automatic style or optional color reference, and generate a colorized PNG inside the application.
 
-This repository helps artists plan and document AI-assisted manga colorization while keeping the original comic artwork as intact as possible.
+- [Download the v0.1.0 source ZIP](apps/manga-ai-color-studio/manga-ai-color-studio-v0.1.0-source.zip)
+- [Chinese app guide](apps/manga-ai-color-studio/README_CN.md)
+- [Engine selection and hardware notes](apps/manga-ai-color-studio/docs/ENGINE_SELECTION_CN.md)
+- [Known limitations](apps/manga-ai-color-studio/docs/KNOWN_LIMITATIONS_CN.md)
+- [Third-party models and licenses](apps/manga-ai-color-studio/docs/THIRD_PARTY_MODELS_AND_LICENSES.md)
 
-It focuses on:
+### Target hardware and engine
 
-- preserving original line art, panel composition, character design, poses, and proportions;
-- using an approved flat-color reference as the source of truth for established colors;
-- adding cel shading, lighting, and material definition without redesigning the artwork;
-- improving color consistency for recurring characters across panels and pages;
-- checking text, speech bubbles, sound effects, and panel borders after generation.
+The first prototype targets Windows 10/11, Python 3.11, an NVIDIA GPU with 8 GB VRAM, and 32 GB RAM. It uses Stable Diffusion 1.5 with Lineart ControlNet and optional IP-Adapter reference guidance. Model weights are downloaded separately on first use and are not bundled in the source archive.
 
-## Start here
+**Validation status:** Python syntax checks and 4 offline image utility tests pass in the development environment. Full CUDA inference, model download, peak VRAM use, and Windows runtime have not yet been verified on the target RTX 2070 PC. The software is an early prototype, not a validated production release.
 
-1. Read the [general colorization workflow](docs/workflow.md).
-2. For ChatGPT, follow the [ChatGPT Images manga workflow](docs/chatgpt-image-workflow.md).
-3. Adapt the [ChatGPT manga recolor prompt](prompts/chatgpt-images-manga-recolor.md).
-4. Record recurring character colors with the [color bible template](templates/character-color-bible.md).
-5. Review the [quality checklist](docs/quality-checklist.md) after every generation.
-6. Record real results with the [ChatGPT Images test log](templates/chatgpt-images-test-log.md).
-7. Review the [first two-reference page test](tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md), the [line-art preservation exploration](tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md), and the [single-panel pilot](tests/chatgpt-images/2026-12-16-single-panel-colorization-pilot.md).
+## Documentation and workflows
 
-## Local AI colorization application
+- [General manga colorization workflow](docs/workflow.md)
+- [ChatGPT Images workflow](docs/chatgpt-image-workflow.md)
+- [ChatGPT Images known limitations](docs/chatgpt-images-known-limitations.md)
+- [Character color consistency](docs/color-consistency.md)
+- [Quality checklist](docs/quality-checklist.md)
+- [Rights and privacy](docs/rights-and-privacy.md)
+- [Contributing guidelines](CONTRIBUTING.md)
 
-The project now includes a Windows desktop application track: **Manga AI Color Studio**. Its goal is to colorize black-and-white manga locally, with automatic and optional reference-guided modes. The v0.1.0 prototype uses Stable Diffusion 1.5 + Lineart ControlNet + optional IP-Adapter. It targets RTX 2070-class 8 GB GPUs with memory-saving settings, but full CUDA inference still requires validation on the target Windows PC.
+## Prompts and templates
 
-See [local engine selection and validation status](docs/local-ai-color-studio-v0.1.md). The source bundle is currently delivered separately and has not yet been checked into this repository.
+- [Strict manga recolor prompt](prompts/strict-recolor-manga-page.md)
+- [ChatGPT Images recolor prompt](prompts/chatgpt-images-manga-recolor.md)
+- [Character color bible](templates/character-color-bible.md)
+- [Generic test log](templates/test-log.md)
+- [ChatGPT Images test log](templates/chatgpt-images-test-log.md)
 
-## ChatGPT Images focus
+## Preliminary tests
 
-The first platform-specific track documents an upload-and-edit workflow for manga pages:
+Text-only records are kept in `tests/chatgpt-images/`. They describe exploratory ChatGPT image-generation results and clearly distinguish observations from unverified assumptions. Original artwork and generated images are not published unless redistribution permission is confirmed.
 
-- Image 1: original line art or the page to be recolored.
-- Image 2: approved flat-color reference, when available.
-- Pilot a single panel before attempting a full page.
-- Make one targeted revision at a time.
-- Inspect lettering, line art, panel borders, and character colors manually.
+## Project status
 
-See [ChatGPT Images workflow](docs/chatgpt-image-workflow.md) and [known limitations](docs/chatgpt-images-known-limitations.md).
+This is an early-stage project. The local colorization application source bundle is published, but actual CUDA inference and hardware validation are still pending. Contributions should include reproducible steps, actual observations, and clear license information.
 
-## Repository structure
-
-```text
-.
-├── README.md
-├── CONTRIBUTING.md
-├── docs/
-│   ├── workflow.md
-│   ├── chatgpt-image-workflow.md
-│   ├── chatgpt-images-known-limitations.md
-│   ├── color-consistency.md
-│   ├── quality-checklist.md
-│   ├── rights-and-privacy.md\n│   └── local-ai-color-studio-v0.1.md
-├── prompts/
-│   ├── strict-recolor-manga-page.md
-│   └── chatgpt-images-manga-recolor.md
-├── templates/
-│   ├── character-color-bible.md
-│   ├── test-log.md
-│   └── chatgpt-images-test-log.md
-└── tests/
-    └── chatgpt-images/
-        ├── 2026-12-16-two-reference-page-recolor.md\n        ├── 2026-12-16-line-art-preservation-exploration.md\n        └── 2026-12-16-single-panel-colorization-pilot.md
-```
-
-## Important limitations
-
-Image-generation systems may alter fine linework, lettering, panel borders, or small details even when instructed not to. Local selection tools may also affect areas outside the highlighted region. Always compare output with the source image. For publication-quality work, inspect text and line art at full resolution and use manual correction where necessary.
-
-This repository does not include manga pages or other third-party artwork. Add only material you created or have permission to share.
-
-## Project status and contributions
-
-This is an early-stage documentation project. The ChatGPT-specific workflow now has three preliminary records: an initial two-reference page run, a line-art preservation exploration with two candidate outputs, and a single-panel pilot. The single-panel result broadly followed the reference palette but still regenerated linework and local structure. None of these tests establishes pixel-perfect preservation or a repeatable benchmark. The source and output images are not included, so the records are not independently reproducible from this repository.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please label actual observations separately from assumptions or expected behavior.
-
-## 中文说明
-
-本项目整理 AI 辅助漫画上色的可复用流程，重点是尽量保留原稿，而不是重新设计画面。
-
-第一条平台专用流程优先支持 ChatGPT 图片生成/编辑，采用“原始漫画 + 平涂参考”的双图方式。先用单格测试，再处理整页；每轮只修改一个明确问题，并检查线稿、对白、气泡、拟声词、边框和角色配色。
-
-目前 ChatGPT 专用流程已有三份初步测试记录：双图整页上色、线稿保护探索，以及单格试色。单格结果基本跟随参考配色，但仍重新绘制了线稿和局部结构。现有测试均不能证明像素级保留，也未构成可重复的基准测试。原稿和生成图未公开，其他人暂时无法独立复现。欢迎提交获得授权、可复现的测试记录、问题和改进建议。
+Do not upload private artwork, customer commissions, API keys, model weights, or confidential files.
