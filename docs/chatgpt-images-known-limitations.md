@@ -74,3 +74,22 @@ Preliminary visual observations:
 Conclusion: **usable draft for review; not accepted as a preservation pass.** The test used one generation only, with no repeated-run comparison. The source and generated images are not included in this public repository because public redistribution permission has not been established.
 
 See the full text-only record in `tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md`.
+
+
+## Line-art preservation exploration — 2026-12-16
+
+A second exploration used the same user-supplied black-and-white page and an earlier flat-color reference. The user confirmed authorization for this editing test. Two separate full-page generation attempts were produced using similar high-level natural-language briefs.
+
+Observed results:
+
+- Both outputs retained the broad panel sequence and a palette broadly similar to the reference.
+- Both outputs introduced richer gradients, highlights, and dimensional shading.
+- Both outputs regenerated linework and local drawing details. They therefore do not satisfy a strict pixel-preservation requirement.
+- Some local facial, costume, and contour details differed between the source and generated results.
+- Most dialogue looked readable at normal viewing size, but exact glyph preservation was not verified.
+- The two outputs were similar in broad appearance but not identical in local details.
+- No selection-based local edit, exact color sampling, or pixel-difference measurement was performed.
+
+**Conclusion:** useful colored reinterpretations, not preservation-grade recolors. This was an exploratory exercise using short natural-language briefs, not a controlled run of the full strict prompt template.
+
+See `tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md`.
