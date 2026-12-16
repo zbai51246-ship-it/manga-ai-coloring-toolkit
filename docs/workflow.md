@@ -2,6 +2,8 @@
 
 This document describes a platform-neutral workflow. Interface names and available controls vary by image tool.
 
+For a platform-specific procedure using ChatGPT, see [ChatGPT Images manga workflow](chatgpt-image-workflow.md).
+
 ## 1. Prepare the source material
 
 - Start with the highest-quality source image available.
@@ -32,7 +34,7 @@ For lettering-heavy pages, consider preserving the original text layer separatel
 
 ## 4. Generate a restrained color pass
 
-Use the prompt template in `prompts/strict-recolor-manga-page.md`.
+Use the prompt template in `prompts/strict-recolor-manga-page.md` or the platform-specific prompt for your chosen tool.
 
 Aim for incremental enhancement rather than redesign:
 
@@ -59,7 +61,7 @@ Pay special attention to:
 
 If an issue is important, do not assume another full-page generation will fix it. Consider a localized correction or manual restoration in an image editor.
 
-Record the tool, model/version, prompt, settings, observed results, and known failures using `templates/test-log.md`.
+Record the tool, model/version label shown in the interface, prompt, settings, observed results, and known failures using the relevant test-log template. Do not guess an internal model name that the interface does not show.
 
 ## 7. Respect rights and privacy
 
