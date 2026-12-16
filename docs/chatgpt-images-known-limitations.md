@@ -56,3 +56,21 @@ Do not guess the internal model name from the visual result. Record the product 
 - differences between ChatGPT clients or account configurations.
 
 These items should be updated only after repeatable tests with permission-cleared artwork.
+
+
+## Initial two-reference page test — 2026-12-16
+
+A single ChatGPT image-generation attempt was made using a user-supplied black-and-white manga page and its flat-color reference. The generated output generally followed the reference palette and retained the overall page arrangement.
+
+Preliminary visual observations:
+
+- The main scene colors broadly followed the reference palette.
+- The broad panel arrangement and major character poses remained recognizable.
+- The output re-rendered some linework and local drawing details; this is not pixel-level preservation.
+- Dialogue appeared broadly legible at normal viewing size, but small Chinese lettering and sound effects have not been verified character by character.
+- Rendering was more gradient-rich and dimensional than the flatter color reference.
+- Exact base-color values and out-of-selection behavior were not measured in this test.
+
+Conclusion: **usable draft for review; not accepted as a preservation pass.** The test used one generation only, with no repeated-run comparison. The source and generated images are not included in this public repository because public redistribution permission has not been established.
+
+See the full text-only record in `tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md`.
