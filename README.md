@@ -26,7 +26,7 @@ It focuses on:
 4. Record recurring character colors with the [color bible template](templates/character-color-bible.md).
 5. Review the [quality checklist](docs/quality-checklist.md) after every generation.
 6. Record real results with the [ChatGPT Images test log](templates/chatgpt-images-test-log.md).
-7. Review the [first two-reference page test](tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md) and the [line-art preservation exploration](tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md).
+7. Review the [first two-reference page test](tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md), the [line-art preservation exploration](tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md), and the [single-panel pilot](tests/chatgpt-images/2026-12-16-single-panel-colorization-pilot.md).
 
 ## ChatGPT Images focus
 
@@ -62,7 +62,7 @@ See [ChatGPT Images workflow](docs/chatgpt-image-workflow.md) and [known limitat
 │   └── chatgpt-images-test-log.md
 └── tests/
     └── chatgpt-images/
-        ├── 2026-12-16-two-reference-page-recolor.md\n        └── 2026-12-16-line-art-preservation-exploration.md
+        ├── 2026-12-16-two-reference-page-recolor.md\n        ├── 2026-12-16-line-art-preservation-exploration.md\n        └── 2026-12-16-single-panel-colorization-pilot.md
 ```
 
 ## Important limitations
@@ -73,7 +73,7 @@ This repository does not include manga pages or other third-party artwork. Add o
 
 ## Project status and contributions
 
-This is an early-stage documentation project. The ChatGPT-specific workflow has two preliminary test records in the tests folder: an initial two-reference run and a later line-art preservation exploration with two candidate outputs. The second exploration found that the broad page layout and reference palette were followed, but line art and local details were regenerated. Neither record establishes pixel-perfect preservation or a repeatable benchmark. The source and output images are not included, so the records are not independently reproducible from this repository.
+This is an early-stage documentation project. The ChatGPT-specific workflow now has three preliminary records: an initial two-reference page run, a line-art preservation exploration with two candidate outputs, and a single-panel pilot. The single-panel result broadly followed the reference palette but still regenerated linework and local structure. None of these tests establishes pixel-perfect preservation or a repeatable benchmark. The source and output images are not included, so the records are not independently reproducible from this repository.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please label actual observations separately from assumptions or expected behavior.
 
@@ -83,4 +83,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please l
 
 第一条平台专用流程优先支持 ChatGPT 图片生成/编辑，采用“原始漫画 + 平涂参考”的双图方式。先用单格测试，再处理整页；每轮只修改一个明确问题，并检查线稿、对白、气泡、拟声词、边框和角色配色。
 
-目前 ChatGPT 专用流程已有两份初步测试记录：一次双图上色，以及一次包含两张候选图的线稿保护探索。第二次探索中，整体分镜和参考配色大体跟随，但线稿与局部细节被重新绘制。两次测试均不能证明像素级保留，也未构成可重复的基准测试。原稿和生成图未公开，其他人暂时无法独立复现。欢迎提交获得授权、可复现的测试记录、问题和改进建议。
+目前 ChatGPT 专用流程已有三份初步测试记录：双图整页上色、线稿保护探索，以及单格试色。单格结果基本跟随参考配色，但仍重新绘制了线稿和局部结构。现有测试均不能证明像素级保留，也未构成可重复的基准测试。原稿和生成图未公开，其他人暂时无法独立复现。欢迎提交获得授权、可复现的测试记录、问题和改进建议。
