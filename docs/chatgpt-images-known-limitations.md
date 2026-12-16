@@ -93,3 +93,21 @@ Observed results:
 **Conclusion:** useful colored reinterpretations, not preservation-grade recolors. This was an exploratory exercise using short natural-language briefs, not a controlled run of the full strict prompt template.
 
 See `tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md`.
+
+
+## Single-panel colorization pilot — 2026-12-16
+
+A cropped single manga panel was supplied with the earlier flat-color page reference. One exploratory generation was made using a short natural-language brief, not the exact repository prompt template.
+
+Observed results:
+
+- Blonde hair, gray clothing, dark navy fabric, purple clothing, blue seating, and warm interior tones broadly followed the earlier reference.
+- The foreground seated character and background character remained recognizable in a similar arrangement.
+- The output added smooth gradients, cel shadows, and highlights.
+- The model re-rendered contours, clothing folds, and local structures rather than preserving the original ink pixels.
+- The source crop contained no dialogue or speech bubbles, so text preservation was not tested.
+- Only one generation was made; repeatability and exact color values were not measured.
+
+**Conclusion:** useful as a colored visual draft, but not evidence of original-line-art preservation. The short brief used for this exploratory test does not validate the repository's strict prompt template.
+
+See `tests/chatgpt-images/2026-12-16-single-panel-colorization-pilot.md`.
