@@ -26,6 +26,7 @@ It focuses on:
 4. Record recurring character colors with the [color bible template](templates/character-color-bible.md).
 5. Review the [quality checklist](docs/quality-checklist.md) after every generation.
 6. Record real results with the [ChatGPT Images test log](templates/chatgpt-images-test-log.md).
+7. Review the [first two-reference page test](tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md).
 
 ## ChatGPT Images focus
 
