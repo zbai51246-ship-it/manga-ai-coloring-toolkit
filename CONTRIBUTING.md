@@ -22,6 +22,14 @@ This repository is an early-stage collection of workflows, prompts, checklists, 
 5. Do not upload copyrighted artwork, private commissions, customer files, or personal data without permission.
 6. Keep examples respectful and suitable for a broad creative audience.
 
+## ChatGPT Images test reports
+
+For contributions about the ChatGPT workflow, use `templates/chatgpt-images-test-log.md`. Include the client (web, desktop, iOS, or Android), the exact product or mode label shown in the interface, the source-image type, the role of each reference image, and the number of edit rounds.
+
+If the interface does not display an underlying model/version, write **not shown**. Do not infer the internal model name.
+
+When testing local edits, record whether the result changed pixels outside the selected area. Inspect nearby line art, panel borders, and lettering even when they were not selected.
+
 ## Suggested test report
 
 When reporting a workflow result, include:
