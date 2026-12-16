@@ -28,6 +28,12 @@ It focuses on:
 6. Record real results with the [ChatGPT Images test log](templates/chatgpt-images-test-log.md).
 7. Review the [first two-reference page test](tests/chatgpt-images/2026-12-16-two-reference-page-recolor.md), the [line-art preservation exploration](tests/chatgpt-images/2026-12-16-line-art-preservation-exploration.md), and the [single-panel pilot](tests/chatgpt-images/2026-12-16-single-panel-colorization-pilot.md).
 
+## Local AI colorization application
+
+The project now includes a Windows desktop application track: **Manga AI Color Studio**. Its goal is to colorize black-and-white manga locally, with automatic and optional reference-guided modes. The v0.1.0 prototype uses Stable Diffusion 1.5 + Lineart ControlNet + optional IP-Adapter. It targets RTX 2070-class 8 GB GPUs with memory-saving settings, but full CUDA inference still requires validation on the target Windows PC.
+
+See [local engine selection and validation status](docs/local-ai-color-studio-v0.1.md). The source bundle is currently delivered separately and has not yet been checked into this repository.
+
 ## ChatGPT Images focus
 
 The first platform-specific track documents an upload-and-edit workflow for manga pages:
@@ -52,7 +58,7 @@ See [ChatGPT Images workflow](docs/chatgpt-image-workflow.md) and [known limitat
 │   ├── chatgpt-images-known-limitations.md
 │   ├── color-consistency.md
 │   ├── quality-checklist.md
-│   └── rights-and-privacy.md
+│   ├── rights-and-privacy.md\n│   └── local-ai-color-studio-v0.1.md
 ├── prompts/
 │   ├── strict-recolor-manga-page.md
 │   └── chatgpt-images-manga-recolor.md
