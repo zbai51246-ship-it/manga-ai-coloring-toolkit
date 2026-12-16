@@ -4,7 +4,7 @@ A practical, platform-neutral resource collection for AI-assisted manga coloriza
 
 **中文简介：** 一个面向漫画创作者的 AI 辅助上色工作流、提示词模板、角色配色一致性指南与质量检查资源库。
 
-> **Project status:** Early documentation draft. The workflows and prompts are starting points, not claims of tested compatibility with every image model or service. Contributions and reproducible test notes are welcome.
+> **Project status:** Early documentation draft. Workflows and prompts are starting points, not claims of tested compatibility with every image model or service. Contributions and reproducible test notes are welcome.
 
 ## What this project is for
 
@@ -20,11 +20,24 @@ It focuses on:
 
 ## Start here
 
-1. Read the [colorization workflow](docs/workflow.md).
-2. Adapt the [strict recolor prompt](prompts/strict-recolor-manga-page.md) to your image tool.
-3. Record recurring character colors with the [color bible template](templates/character-color-bible.md).
-4. Review the [quality checklist](docs/quality-checklist.md) after every generation.
-5. Record actual results with the [test log template](templates/test-log.md).
+1. Read the [general colorization workflow](docs/workflow.md).
+2. For ChatGPT, follow the [ChatGPT Images manga workflow](docs/chatgpt-image-workflow.md).
+3. Adapt the [ChatGPT manga recolor prompt](prompts/chatgpt-images-manga-recolor.md).
+4. Record recurring character colors with the [color bible template](templates/character-color-bible.md).
+5. Review the [quality checklist](docs/quality-checklist.md) after every generation.
+6. Record real results with the [ChatGPT Images test log](templates/chatgpt-images-test-log.md).
+
+## ChatGPT Images focus
+
+The first platform-specific track documents an upload-and-edit workflow for manga pages:
+
+- Image 1: original line art or the page to be recolored.
+- Image 2: approved flat-color reference, when available.
+- Pilot a single panel before attempting a full page.
+- Make one targeted revision at a time.
+- Inspect lettering, line art, panel borders, and character colors manually.
+
+See [ChatGPT Images workflow](docs/chatgpt-image-workflow.md) and [known limitations](docs/chatgpt-images-known-limitations.md).
 
 ## Repository structure
 
@@ -34,38 +47,36 @@ It focuses on:
 ├── CONTRIBUTING.md
 ├── docs/
 │   ├── workflow.md
+│   ├── chatgpt-image-workflow.md
+│   ├── chatgpt-images-known-limitations.md
 │   ├── color-consistency.md
 │   ├── quality-checklist.md
 │   └── rights-and-privacy.md
 ├── prompts/
-│   └── strict-recolor-manga-page.md
+│   ├── strict-recolor-manga-page.md
+│   └── chatgpt-images-manga-recolor.md
 └── templates/
     ├── character-color-bible.md
-    └── test-log.md
+    ├── test-log.md
+    └── chatgpt-images-test-log.md
 ```
 
 ## Important limitations
 
-Image-generation systems may alter fine linework, lettering, panel borders, or small details even when instructed not to. Always compare the output with the source image. For publication-quality work, inspect text and line art at full resolution and use manual correction where necessary.
+Image-generation systems may alter fine linework, lettering, panel borders, or small details even when instructed not to. Local selection tools may also affect areas outside the highlighted region. Always compare output with the source image. For publication-quality work, inspect text and line art at full resolution and use manual correction where necessary.
 
 This repository does not include manga pages or other third-party artwork. Add only material you created or have permission to share.
 
 ## Project status and contributions
 
-This is an early-stage documentation project. The maintainers have not yet published a verified compatibility matrix or benchmark results. Please do not treat example prompts as guaranteed results.
+This is an early-stage documentation project. The ChatGPT-specific workflow is a proposed test protocol; it has not yet been validated against a real user-supplied manga page in this repository. No compatibility matrix or benchmark results are claimed.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please label actual observations separately from assumptions or expected behavior.
 
 ## 中文说明
 
 本项目整理 AI 辅助漫画上色的可复用流程，重点是尽量保留原稿，而不是重新设计画面。
 
-核心原则：
+第一条平台专用流程优先支持 ChatGPT 图片生成/编辑，采用“原始漫画 + 平涂参考”的双图方式。先用单格测试，再处理整页；每轮只修改一个明确问题，并检查线稿、对白、气泡、拟声词、边框和角色配色。
 
-- 保留原始线稿、分镜、人物造型、动作和比例；
-- 以已确认的平涂参考图作为颜色依据；
-- 只在既有颜色基础上增强赛璐璐阴影、光照和材质表现；
-- 维护角色跨格、跨页的配色一致性；
-- 每次生成后检查对白、拟声词、气泡、边框和线稿。
-
-目前仓库处于早期文档整理阶段，尚未完成不同模型或平台的系统测试。欢迎提交真实测试记录和改进建议。
+目前 ChatGPT 专用流程属于待实图验证的测试方案，尚未在本仓库中完成真实漫画页面测试。欢迎提交可复现的测试记录、问题和改进建议。
