@@ -56,10 +56,13 @@ See [ChatGPT Images workflow](docs/chatgpt-image-workflow.md) and [known limitat
 ├── prompts/
 │   ├── strict-recolor-manga-page.md
 │   └── chatgpt-images-manga-recolor.md
-└── templates/
-    ├── character-color-bible.md
-    ├── test-log.md
-    └── chatgpt-images-test-log.md
+├── templates/
+│   ├── character-color-bible.md
+│   ├── test-log.md
+│   └── chatgpt-images-test-log.md
+└── tests/
+    └── chatgpt-images/
+        └── 2026-12-16-two-reference-page-recolor.md
 ```
 
 ## Important limitations
@@ -70,7 +73,7 @@ This repository does not include manga pages or other third-party artwork. Add o
 
 ## Project status and contributions
 
-This is an early-stage documentation project. The ChatGPT-specific workflow is a proposed test protocol; it has not yet been validated against a real user-supplied manga page in this repository. No compatibility matrix or benchmark results are claimed.
+This is an early-stage documentation project. The ChatGPT-specific workflow now has one preliminary two-reference page run documented in the tests folder. The source and output images are not included, so the record is not independently reproducible from this repository. No compatibility matrix or benchmark results are claimed.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please label actual observations separately from assumptions or expected behavior.
 
@@ -80,4 +83,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to suggest improvements. Please l
 
 第一条平台专用流程优先支持 ChatGPT 图片生成/编辑，采用“原始漫画 + 平涂参考”的双图方式。先用单格测试，再处理整页；每轮只修改一个明确问题，并检查线稿、对白、气泡、拟声词、边框和角色配色。
 
-目前 ChatGPT 专用流程属于待实图验证的测试方案，尚未在本仓库中完成真实漫画页面测试。欢迎提交可复现的测试记录、问题和改进建议。
+目前 ChatGPT 专用流程已有一次双图上色初步记录，但原稿和输出图未公开，因此其他人暂时无法独立复现。尚未形成兼容性矩阵或基准测试。欢迎提交获得授权、可复现的测试记录、问题和改进建议。
