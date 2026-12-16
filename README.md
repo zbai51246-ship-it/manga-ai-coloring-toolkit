@@ -8,7 +8,7 @@ An open-source project focused on practical AI-assisted manga colorization and a
 
 The project now includes the source bundle for **Manga AI Color Studio v0.1.0**, a Windows desktop prototype that runs an image-to-image diffusion model locally. The intended workflow is to import a black-and-white manga page, choose an automatic style or optional color reference, and generate a colorized PNG inside the application.
 
-- [Download the v0.1.0 source ZIP](apps/manga-ai-color-studio/manga-ai-color-studio-v0.1.0-source.zip)
+- [Browse the v0.1.0 application source and Windows scripts](apps/manga-ai-color-studio/)
 - [Chinese app guide](apps/manga-ai-color-studio/README_CN.md)
 - [Engine selection and hardware notes](apps/manga-ai-color-studio/docs/ENGINE_SELECTION_CN.md)
 - [Known limitations](apps/manga-ai-color-studio/docs/KNOWN_LIMITATIONS_CN.md)
