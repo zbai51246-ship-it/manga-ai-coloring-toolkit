@@ -26,9 +26,9 @@ The application supports two paths: automatic colorization using a style preset 
 
 ## 8 GB memory strategy
 
-The prototype is configured for FP16, model CPU offload, attention slicing, VAE slicing/tiling, and 512/640/768 long-edge working sizes. The first-run default is 512 to reduce the risk of out-of-memory errors. Higher settings should be tested on the target PC before routine use.
+The GUI defaults to the 512 (fast) working-size option. The application also offers 640 and 768 options. The prototype is configured for FP16, model CPU offload, attention slicing, VAE slicing/tiling, and proportion-preserving resizing.
 
-These are engineering targets, not proof of completed RTX 2070 inference tests. Real VRAM use depends on the driver, other GPU applications, page dimensions, and whether IP-Adapter is active.
+These are engineering settings, not proof of completed RTX 2070 inference tests. Actual VRAM use and speed depend on driver version, other GPU applications, page dimensions, and whether IP-Adapter is active.
 
 ## Model license notes
 
@@ -36,17 +36,27 @@ These are engineering targets, not proof of completed RTX 2070 inference tests. 
 - ControlNet Lineart model card: CreativeML OpenRAIL-M.
 - IP-Adapter repository: Apache-2.0.
 
-Model weights are downloaded from their respective repositories on first use and are not bundled in the source package. The application code license does not replace model licenses. Read the full model cards and license terms before redistributing outputs, weights, or using the models in commercial contexts.
+Model weights are downloaded from their respective repositories on first use and are not bundled in the source package. The application code license does not replace model licenses. Read the full model cards and license terms before redistributing outputs, weights, or using the models commercially.
 
-The prototype does not bundle the MangaNinja reference model (CC BY-NC 4.0) or model weights whose redistribution/use license could not be clearly confirmed.
+The prototype does not bundle models whose license status could not be clearly confirmed.
 
-## Current status
+## Source publication
 
-- Desktop GUI and local inference adapter implemented in the v0.1.0 source package.
+The v0.1.0 source archive is published at:
+
+`apps/manga-ai-color-studio/manga-ai-color-studio-v0.1.0-source.zip`
+
+It includes the Chinese README, desktop GUI, engine adapter, image utilities, Windows install/GPU-check/launch scripts, requirements, tests, changelog, and MIT application-code license.
+
+## Current validation status
+
+- Python syntax checks: passed.
 - Offline image utility tests: 4 passed.
-- UI module import and syntax checks: passed in the development environment.
-- Not yet verified: first-run model download, full CUDA inference, VRAM peak, and Windows runtime on the user's RTX 2070.
+- Full CUDA model download and inference: not yet verified.
+- Peak VRAM and runtime on the user's RTX 2070: not yet verified.
+- Windows runtime and batch-script behavior on the user's PC: not yet verified.
 - Not a specialized manga-trained model yet; color quality and preservation require real-page evaluation.
-- First-run model download requires an internet connection and several GB of free disk space. After download, inference is local and does not require an API key.
 
-See the source package README and `docs/KNOWN_LIMITATIONS_CN.md` for setup and limitations.
+The first model download requires an internet connection and several GB of free disk space. Once downloaded, supported inference runs locally and does not require an API key.
+
+See the app's `README_CN.md` and `docs/KNOWN_LIMITATIONS_CN.md` for installation and practical limitations.
